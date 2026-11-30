@@ -32,7 +32,7 @@ endian. The ELF (`SLUS_208.09`) is stripped (Metrowerks compiler) and was not ne
   (`u16 u, v`, /4096) that **start at `tailOff + align16(nv*20)`**.
 - **Skinned vertex:** `float x,y,z`, `u16 weight/4096`, `u8 bone0`, `u8 bone1`; the "draw" flag is byte 3 of the normal (0x7f).
   Weight is bone 0's, the rest is bone 1's.
-- **Rigid vertex** (a whole submesh): `float x,y,z` + `float 0.0 / 1.0` (the draw flag); no bones; one submesh = one part of
+- **Rigid vertex** (a whole submesh): `float x,y,z` + `float 0.0 / 1.0` (the draw flag; byte 3 of the normal is not one here, it is 1 in the eyes of King Ghidorah); no bones; one submesh = one part of
   one bone. The bone of each part is **not decoded yet**. MechaGodzilla2 is entirely rigid.
 - Triangle strips: triangle `(i-2, i-1, i)` exists iff vertex `i` has the draw flag; swap the first two indices for odd `i`.
 - Axes: Z up, the monster faces +y, right handed. Bind pose in model space.
